@@ -1,31 +1,10 @@
 # Agent setup
 
-## One library, two management skills
+Open [setup-skill-library](../.management/setup-skill-library/SKILL.md) and ask it to set up your personal library. An agent can do this with file operations alone. You can also install manually:
 
-Clone or copy this repository to `~/Skill-Library`, or choose another shared folder. Do not clone a second library under each agent's home. Install only `.management/setup-skill-library` and `.management/fetch-skill-library` in each agent's personal skill directory. The full collection remains outside agent discovery directories.
+1. Choose a shared persistent folder, a folder alongside a harness's configuration or a writable workspace. Copy the starter LIBRARY.md, INDEX.md and CATALOG.md into a new library. Adopt an existing v0.2 library in place.
+2. Copy each complete folder from `.management/` into the harness's documented personal skill directory. Check the installed version's configuration. Without native discovery, use a private workspace management directory and open the desired SKILL.md explicitly.
+3. In each private management bundle, create `references/LOCATION.md` containing only the absolute library path. Keep these pointers off shared repositories. Repeat for each harness using the same library.
+4. For automatic reminders, authorize a short managed section in a supported instruction file pointing to fetch. Use the markers in the setup skill. Reopen a session and ask where the library is. Record whether it found the skill unaided or required an explicit path.
 
-For this Codex desktop setup, the personal directory is `~/.codex/skills/`. The [OpenAI installation reference](https://developers.openai.com/api/reference/cli) also documents `~/.agents/skills/` as a user-level directory for Codex; use the path recognized by your installed version. [Claude Code's skill documentation](https://code.claude.com/docs/en/skills) describes `~/.claude/skills/` for personal skills and `.claude/skills/` for project skills. Start a new agent session after copying management skills.
-
-For a custom library location, tell the agent the path in your request. The management skill defaults to `~/Skill-Library` and does not read a hidden configuration file.
-
-If a management skill with the same name is already installed, inspect it before replacing it. If you copied an earlier version of this repository's management skills, replace those two copies with the folders from the current repository.
-
-On macOS or Linux, a fresh Claude Code installation can use:
-
-```sh
-mkdir -p "$HOME/.claude/skills"
-cp -R "$HOME/Skill-Library/.management/setup-skill-library" "$HOME/.claude/skills/"
-cp -R "$HOME/Skill-Library/.management/fetch-skill-library" "$HOME/.claude/skills/"
-```
-
-For Codex, substitute the personal skill directory recognized by your installation. These commands assume the destination skill folders do not already exist; inspect and update existing copies deliberately.
-
-## Example requests
-
-- “Set up my Skill Library at `~/Skill-Library`.”
-- “Add this skill folder to my library under Research.”
-- “Organize my video skills under Media; show the moves first.”
-- “Find useful skills in my library for this project.”
-- “Fetch `accessibility-audit` into this Codex project.”
-
-The management skills use the agent's normal file and Git tools. They do not require a special CLI, plugin, or daemon. Their instructions guide the agent's work; they do not bypass the agent's permissions or guarantee safe handling of hostile files.
+After relocation, validate the moved root and update each local pointer. To update management skills, compare complete folders and preserve local registrations and custom edits. To disconnect, remove only approved management copies, pointers and the managed instruction section. Existing project copies and the personal collection have independent lifetimes.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 — 2026-12-17
+
+- Added portable library descriptors, legacy adoption and local registration.
+- Generalized setup and fetch to file-only environments and user-defined layouts.
+- Bound review to inspected content and added recovery guidance for partial installs.
+
 ## 0.2.0 — 2026-11-21
 
 - Replaced the Python CLI with a Markdown-only library starter and two agent-managed `SKILL.md` workflows.
