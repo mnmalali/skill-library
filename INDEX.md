@@ -1,5 +1,5 @@
 # Skill Library
 
-The shared collection is empty. Add a skill with `setup-skill-library`; categories will appear here as they are created.
+Use this index to browse direct child categories and skills. Add a short description and relative link to each category index or skill's SKILL.md as the collection grows. The starter collection is empty.
 
-Only direct category folders belong in this index. The `.management/` folder contains the two management skills distributed with this repository and is not part of the collected library.
+Library management lives in .management/ and is excluded from this index.
