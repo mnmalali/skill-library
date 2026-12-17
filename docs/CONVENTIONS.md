@@ -1,30 +1,17 @@
 # Library conventions
 
-The root is one shared folder, normally `~/Skill-Library`. It is a regular filesystem directory, not a Codex or Claude skill discovery directory. The two management skills in `.management/` are distribution files; they are copied separately to an agent's personal skill directory.
+The directory containing LIBRARY.md is the portable root. Its required YAML fields are `format: 1`, `index` and `catalog`. The two paths resolve to distinct readable Markdown files within that root. Keep them relative so moving the whole folder preserves internal links. Optional body text, fields, catalog columns, tags and personal notes belong to the owner. A v0.2 root can keep its INDEX.md and CATALOG.md without adding a descriptor.
 
-## Collected skill folders
+| Record | Responsibility |
+| --- | --- |
+| Index | Short descriptions and relative links to direct child skills or categories. Link to SKILL.md or a category index. A flat root links directly to skills. |
+| Catalog | One stable ID per collected bundle, name, current root-relative path, source and revision, license, review status and review evidence. |
+| Skill folder | Original SKILL.md with matching folder name, original metadata, assets, scripts, licenses and references. The files determine the content. |
+| Local registration | One absolute root path in references/LOCATION.md in each installed management copy. Keep it private. |
+| Project install record | One row per ID and destination outside skill discovery, in .skill-library/INSTALLED.md. |
 
-Place each collected skill under a purpose-based category:
+Keep distinct same-name bundles in different parent folders. Preview moves, preserve a recovery copy, verify the complete bundle, and adjust only the affected indexes and catalog path. Preserve the ID and user notes. Reconcile stale records against actual files before installing. Review must match the exact tree. Preview repairs and obtain permission before editing records.
 
-```text
-Category/Subcategory/skill-name/SKILL.md
-Category/Subcategory/skill-name/references/...
-Category/Subcategory/skill-name/assets/...
-Category/Subcategory/skill-name/scripts/...
-```
+A folder name, space, language or category depth has no management meaning. Management copies, including the distribution's .management directory, are excluded from collected skills. Where a category has an index, navigate through it without requiring an index inside any skill bundle.
 
-The folder immediately containing `SKILL.md` matches the skill's frontmatter `name`. Preserve the whole bundle and its frontmatter. Categories may be renamed as the collection evolves. Keep distinct same-name bundles in separate intermediate folders, such as `Category/variant-2/skill-name/`, rather than renaming a skill folder or overwriting another bundle.
-
-## Indexes
-
-The root and each category have an `INDEX.md` with a short purpose and links to **immediate** subcategories and skills only. A skill entry links to its `SKILL.md`; a subcategory entry links to its `INDEX.md`. Use relative paths. Avoid reproducing full skill instructions in indexes.
-
-## Catalog
-
-`CATALOG.md` holds one row per collected skill: stable ID, name, current library path, source and revision, license, and review status. Assign IDs once and keep them across category moves. Mark new imports `Unreviewed`; change to `Reviewed` only after a person approves the inspected bundle. Add a dated review note below the table. Unknown provenance or license should remain explicit.
-
-The catalog is a navigation and provenance aid. The actual bundle files are the content source of truth. If a row or index disagrees with the filesystem, inspect and repair it before fetching.
-
-## Project copies
-
-Fetch only selected, reviewed bundles. Copy the whole folder into the target project's `.agents/skills/` for Codex or `.claude/skills/` for Claude Code, subject to the installed agent's configuration. Record selected IDs and source revisions in the project's `.skill-library/INSTALLED.md`. Keep unrelated project skills. A central update does not automatically replace a project copy.
+The two standalone skills each ship the same discovery reference. Change both copies together and compare their bytes before distribution.
