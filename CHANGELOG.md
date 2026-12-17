@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 — proposed
+## 0.3.0 — 2026-12-17
 
 - Added portable library descriptors, legacy adoption and local registration.
 - Generalized setup and fetch to file-only environments and user-defined layouts.
