@@ -16,4 +16,6 @@ A flat library can contain `code-review/SKILL.md` directly at the root. A resear
 
 Ask “Which skills would help with accessible forms?” to get recommendations. Ask “Fetch the reviewed form-audit skill into this project” to install a complete independent copy. A skill may have its own runtime or harness requirements. Management instructions rely on the agent's filesystem tools and permissions.
 
+Fetch creates the harness's recognized project skills folder if it is missing, then copies the selected bundle into it. It offers a fallback folder only when it cannot verify a project skills path for the active harness.
+
 See [agent setup and manual installation](docs/AGENT_SETUP.md), [library conventions](docs/CONVENTIONS.md), [security](SECURITY.md) and [release history](CHANGELOG.md). Progressive navigation and fresh-agent walk tests draw on [ICM Architect](https://github.com/RinDig/icm-architect). The project distributes its own management skills under the [MIT license](LICENSE).

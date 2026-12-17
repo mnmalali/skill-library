@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 — 2026-12-17
+
+- Fetch creates the active harness's verified project skills directory when missing. It offers a fallback only when it cannot verify a project skills path.
+
 ## 0.3.0 — 2026-12-17
 
 - Added portable library descriptors, legacy adoption and local registration.
